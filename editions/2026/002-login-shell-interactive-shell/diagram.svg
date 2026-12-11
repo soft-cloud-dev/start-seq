@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1080" viewBox="0 0 960 1080" role="img" aria-label="START SEQ 002 — Login shell or interactive shell?">
+  <defs>
+    <style>
+      .bg { fill: #0B0F19; }
+      .panel { fill: #0B0F19; stroke: #E8ECF4; stroke-opacity: 0.18; stroke-width: 2; }
+      .box { fill: #0B0F19; stroke: #E8ECF4; stroke-opacity: 0.42; stroke-width: 2; }
+      .box-accent { fill: #0B0F19; stroke: #A3F5C8; stroke-width: 2.5; }
+      .rule { stroke: #E8ECF4; stroke-opacity: 0.24; stroke-width: 2; }
+      .flow { stroke: #A3F5C8; stroke-width: 2.5; fill: none; }
+      .mono {
+        font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        fill: #E8ECF4;
+      }
+      .accent { fill: #A3F5C8; }
+      .muted { fill: #A3ADBF; }
+      .sig { font-size: 30px; font-weight: 600; }
+      .meta { font-size: 20px; letter-spacing: 2px; }
+      .heading { font-size: 32px; font-weight: 600; letter-spacing: -0.02em; }
+      .node { font-size: 23px; }
+      .small { font-size: 19px; }
+      .caption { font-size: 21px; }
+      .footer { font-size: 22px; }
+    </style>
+  </defs>
+
+  <!-- Background (#0B0F19), Foreground (#E8ECF4 / #A3ADBF), Accent (#A3F5C8 — triskelion HC dark) -->
+  <rect class="bg" width="960" height="1080" />
+  <rect class="panel" x="32" y="32" width="896" height="1016" rx="10" />
+
+  <!-- Header -->
+  <text class="mono sig accent" x="72" y="96">⊂(◉‿◉)つ</text>
+  <text class="mono meta muted" x="888" y="96" text-anchor="end">START SEQ / 002</text>
+  <line class="rule" x1="72" y1="124" x2="888" y2="124" />
+  <text class="mono meta muted" x="72" y="160">UNIX · SHELL · INITIALIZATION</text>
+  <text class="mono heading" x="72" y="216">Login shell or interactive shell?</text>
+
+  <!-- Root Node -->
+  <rect class="box-accent" x="330" y="272" width="300" height="58" rx="6" />
+  <text class="mono node accent" x="480" y="309" text-anchor="middle">POSIX sh</text>
+
+  <!-- Orthogonal Branches -->
+  <line class="flow" x1="480" y1="330" x2="480" y2="372" />
+  <line class="flow" x1="270" y1="372" x2="690" y2="372" />
+  <line class="flow" x1="270" y1="372" x2="270" y2="410" />
+  <polygon class="accent" points="270,420 262,406 278,406" />
+  <line class="flow" x1="690" y1="372" x2="690" y2="410" />
+  <polygon class="accent" points="690,420 682,406 698,406" />
+
+  <!-- Left Branch: Login Mode -->
+  <rect class="box-accent" x="95" y="422" width="350" height="58" rx="6" />
+  <text class="mono node accent" x="270" y="459" text-anchor="middle">Login mode (-l / -sh)</text>
+
+  <line class="flow" x1="270" y1="480" x2="270" y2="520" />
+  <polygon class="accent" points="270,530 262,516 278,516" />
+
+  <rect class="box" x="95" y="532" width="350" height="118" rx="6" />
+  <text class="mono node" x="270" y="578" text-anchor="middle">/etc/profile</text>
+  <text class="mono node" x="270" y="618" text-anchor="middle">~/.profile</text>
+
+  <!-- Right Branch: Interactive Mode -->
+  <rect class="box-accent" x="515" y="422" width="350" height="58" rx="6" />
+  <text class="mono node accent" x="690" y="459" text-anchor="middle">Interactive mode (-i)</text>
+
+  <line class="flow" x1="690" y1="480" x2="690" y2="520" />
+  <polygon class="accent" points="690,530 682,516 698,516" />
+
+  <rect class="box" x="515" y="532" width="350" height="118" rx="6" />
+  <text class="mono node" x="690" y="574" text-anchor="middle">$ENV (POSIX sh)</text>
+  <text class="mono small muted" x="690" y="610" text-anchor="middle">non-login interactive;</text>
+  <text class="mono small muted" x="690" y="634" text-anchor="middle">login+inter. varies by sh</text>
+
+  <!-- 4-State Matrix Summary -->
+  <line class="rule" x1="72" y1="712" x2="888" y2="712" />
+  <text class="mono caption" x="72" y="762"><tspan class="accent">Login + Interactive</tspan>     → SSH session / console login</text>
+  <text class="mono caption" x="72" y="804"><tspan class="accent">Non-login + Interactive</tspan> → Subshell inside terminal emulator</text>
+  <text class="mono caption" x="72" y="846"><tspan class="accent">Login + Non-interactive</tspan> → sh -l -c '...' (profile, no prompt)</text>
+  <text class="mono caption" x="72" y="888"><tspan class="accent">Non-login + Non-inter.</tspan>  → cron / CI scripts (minimal startup)</text>
+
+  <!-- Footer -->
+  <line class="rule" x1="72" y1="964" x2="888" y2="964" />
+  <text class="mono footer muted" x="72" y="1010">(͡ ° ͜ʖ ͡ °) sh-3.2$</text>
+  <text class="mono footer accent" x="888" y="1010" text-anchor="end">EOF / 002</text>
+</svg>

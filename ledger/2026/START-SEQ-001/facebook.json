@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "edition_id": "START-SEQ-001",
+  "revision": 1,
+  "platform": "facebook",
+  "status": "pending",
+  "idempotency_key": "START-SEQ-001:r1:facebook",
+  "payload_digest": "sha256:pending",
+  "platform_post_id": null,
+  "platform_url": null,
+  "dispatched_at": null,
+  "reconciled_at": null,
+  "last_error": null,
+  "attempts": 0
+}

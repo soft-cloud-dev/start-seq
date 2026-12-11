@@ -1,0 +1,151 @@
+timezone: Europe/Warsaw
+default_publish_time: "07:30:00"
+
+scheduling_policy:
+  mode: curriculum-first
+  note: >
+    Permanent curriculum IDs and prerequisites are decoupled from publication dates.
+    During the initial UNIX foundations launch, episodes publish sequentially by
+    curriculum order rather than forcing a strict weekday pillar rotation.
+  minimum_approved_buffer_days: 7
+
+weekly_rotation_reference:
+  monday:
+    pillar: UNIX
+    category: UNIX
+    example: "Terminal vs console vs shell"
+  tuesday:
+    pillar: NETWORK
+    category: Networking
+    example: "Socket vs port"
+  wednesday:
+    pillar: SYSTEM
+    category: Operating systems
+    example: "Process vs thread"
+  thursday:
+    pillar: ARCHITECTURE
+    category: Architecture
+    example: "Interface vs implementation"
+  friday:
+    pillar: SECURITY
+    category: Security
+    example: "Authentication vs authorization"
+  saturday:
+    pillar: LANGUAGE
+    category: Programming languages
+    example: "Interpreter vs compiler"
+  sunday:
+    pillar: ARCHITECTURE
+    category: Engineering foundations
+    example: "State vs event"
+
+experiment:
+  name: "30-day launch cadence"
+  duration_days: 30
+  cadence:
+    github: daily
+    x: daily
+    instagram: daily
+    facebook: daily
+    linkedin: "3 times weekly"
+  metrics:
+    - saves
+    - shares
+    - substantive_comments
+    - repository_visits
+    - returning_readers
+
+curriculum:
+  - number: "001"
+    id: START-SEQ-001
+    module: interaction
+    title: "Terminal ≠ Console ≠ Shell"
+    question: "Terminal, Console or Shell?"
+    pillar: UNIX
+    prerequisites: []
+    status: approved
+    publish_date: 2026-12-14
+    path: editions/2026/001-terminal-console-shell
+
+  - number: "002"
+    id: START-SEQ-002
+    module: interaction
+    title: "Login Shell ≠ Interactive Shell"
+    question: "Login Shell or Interactive Shell?"
+    pillar: UNIX
+    prerequisites:
+      - START-SEQ-001
+    status: approved
+    publish_date: 2026-12-15
+    path: editions/2026/002-login-shell-interactive-shell
+
+  - number: "003"
+    id: START-SEQ-003
+    module: interaction
+    title: "sh vs csh vs tcsh"
+    pillar: UNIX
+    prerequisites:
+      - START-SEQ-002
+    status: planned
+
+  - number: "004"
+    id: START-SEQ-004
+    module: interaction
+    title: "File Descriptor ≠ File"
+    pillar: UNIX
+    prerequisites:
+      - START-SEQ-001
+    status: planned
+
+  - number: "005"
+    id: START-SEQ-005
+    module: communication
+    title: "Socket ≠ Port"
+    pillar: NETWORK
+    prerequisites:
+      - START-SEQ-004
+    status: planned
+
+  - number: "006"
+    id: START-SEQ-006
+    module: communication
+    title: "Pipe ≠ Unix Socket"
+    pillar: UNIX
+    prerequisites:
+      - START-SEQ-004
+    status: planned
+
+  - number: "007"
+    id: START-SEQ-007
+    module: execution
+    title: "Process ≠ Thread"
+    pillar: SYSTEM
+    prerequisites: []
+    status: planned
+
+  - number: "008"
+    id: START-SEQ-008
+    module: execution
+    title: "Jail ≠ Container ≠ VM"
+    pillar: SYSTEM
+    prerequisites:
+      - START-SEQ-007
+    status: planned
+
+  - number: "009"
+    id: START-SEQ-009
+    module: networking
+    title: "DNS Resolution ≠ Delegation"
+    pillar: NETWORK
+    prerequisites:
+      - START-SEQ-005
+    status: planned
+
+  - number: "010"
+    id: START-SEQ-010
+    module: interaction
+    title: "Standard Input, Output and Error"
+    pillar: UNIX
+    prerequisites:
+      - START-SEQ-004
+    status: planned

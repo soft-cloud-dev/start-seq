@@ -1,0 +1,36 @@
+id: START-SEQ-001
+title: Terminal, Console or Shell?
+series: UNIX
+language: en
+status: approved
+
+topics:
+  - unix
+  - shell
+  - operating-systems
+
+publication:
+  date: 2026-12-14
+  time: "07:30:00"
+  timezone: Europe/Warsaw
+
+platforms:
+  linkedin: true
+  x: true
+  facebook: true
+  instagram: true
+
+evidence:
+  - POSIX Shell Command Language
+  - sh(1)
+
+revision: 1
+
+visual:
+  identity_system_version: "1.0.0-rc.4"
+  mark_family: triskelion
+  variant: hc-dark
+  surface: "#0B0F19"
+  foreground: "#E8ECF4"
+  secondary: "#A3ADBF"
+  accent: "#A3F5C8"

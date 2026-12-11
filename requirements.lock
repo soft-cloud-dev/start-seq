@@ -1,0 +1,8 @@
+# Pinned Python dependencies verified in the local workspace (Python 3.9.6).
+# Deterministic SVG-to-JPEG compilation targets resvg + JetBrains Mono in CI.
+jsonschema==4.25.1
+pillow==11.3.0
+pytest==8.4.2
+PyYAML==6.0.3
+requests==2.32.5
+tzdata==2026.2

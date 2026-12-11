@@ -1,0 +1,31 @@
+schema_version: 1
+
+edition:
+  id: START-SEQ-001
+  revision: 1
+  source_commit: "pending-compile"
+  content_digest: "sha256:pending"
+
+schedule:
+  timezone: Europe/Warsaw
+  publish_at: "2026-12-14T07:30:00+01:00"
+
+distribution:
+  x:
+    enabled: true
+    payload_digest: "sha256:pending"
+  linkedin:
+    enabled: true
+    payload_digest: "sha256:pending"
+  facebook:
+    enabled: true
+    payload_digest: "sha256:pending"
+  instagram:
+    enabled: true
+    payload_digest: "sha256:pending"
+    asset_format: jpeg
+
+build:
+  renderer: resvg
+  renderer_version: "unpinned-dev"
+  font_digest: "sha256:pending"

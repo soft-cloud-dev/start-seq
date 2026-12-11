@@ -1,0 +1,37 @@
+id: START-SEQ-002
+title: Login Shell or Interactive Shell?
+series: UNIX
+language: en
+status: approved
+
+topics:
+  - unix
+  - shell
+  - posix
+
+publication:
+  date: 2026-12-15
+  time: "07:30:00"
+  timezone: Europe/Warsaw
+
+platforms:
+  linkedin: true
+  x: true
+  facebook: true
+  instagram: true
+
+evidence:
+  - IEEE Std 1003.1-2024 (POSIX Shell Command Language)
+  - SH(1)
+  - BASH(1)
+
+revision: 1
+
+visual:
+  identity_system_version: "1.0.0-rc.4"
+  mark_family: triskelion
+  variant: hc-dark
+  surface: "#0B0F19"
+  foreground: "#E8ECF4"
+  secondary: "#A3ADBF"
+  accent: "#A3F5C8"

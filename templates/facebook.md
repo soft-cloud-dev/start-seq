@@ -1,0 +1,13 @@
+⊂(◉‿◉)つ — {{ACCESSIBLE_QUESTION}}
+
+START SEQ / {{EPISODE_NUMBER}}
+
+{{PLAIN_LANGUAGE_INTRO}}
+
+{{ROLE_LINE_1}}
+{{ROLE_LINE_2}}
+{{ROLE_LINE_3}}
+
+{{ACCESSIBLE_SUMMARY}}
+
+One technical concept every day.

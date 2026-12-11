@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1080" viewBox="0 0 960 1080" role="img" aria-label="START SEQ 001 — Terminal, console or shell?">
+  <defs>
+    <style>
+      .bg { fill: #0B0F19; }
+      .panel { fill: #0B0F19; stroke: #E8ECF4; stroke-opacity: 0.18; stroke-width: 2; }
+      .box { fill: #0B0F19; stroke: #E8ECF4; stroke-opacity: 0.42; stroke-width: 2; }
+      .box-accent { fill: #0B0F19; stroke: #A3F5C8; stroke-width: 2.5; }
+      .box-dashed { fill: #0B0F19; stroke: #A3ADBF; stroke-dasharray: 8 6; stroke-width: 2; }
+      .rule { stroke: #E8ECF4; stroke-opacity: 0.24; stroke-width: 2; }
+      .flow { stroke: #A3F5C8; stroke-width: 2.5; fill: none; }
+      .mono {
+        font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        fill: #E8ECF4;
+      }
+      .accent { fill: #A3F5C8; }
+      .muted { fill: #A3ADBF; }
+      .sig { font-size: 30px; font-weight: 600; }
+      .meta { font-size: 20px; letter-spacing: 2px; }
+      .heading { font-size: 32px; font-weight: 600; letter-spacing: -0.02em; }
+      .node { font-size: 24px; }
+      .small { font-size: 18px; }
+      .caption { font-size: 21px; }
+      .footer { font-size: 22px; }
+    </style>
+  </defs>
+
+  <!-- Background (#0B0F19), Foreground (#E8ECF4 / #A3ADBF), Accent (#A3F5C8 — triskelion HC dark) -->
+  <rect class="bg" width="960" height="1080" />
+  <rect class="panel" x="32" y="32" width="896" height="1016" rx="10" />
+
+  <!-- Header -->
+  <text class="mono sig accent" x="72" y="96">⊂(◉‿◉)つ</text>
+  <text class="mono meta muted" x="888" y="96" text-anchor="end">START SEQ / 001</text>
+  <line class="rule" x1="72" y1="124" x2="888" y2="124" />
+  <text class="mono meta muted" x="72" y="160">UNIX · INTERFACE · ARCHITECTURE</text>
+  <text class="mono heading" x="72" y="216">Terminal, console or shell?</text>
+
+  <!-- Main Interactive Path (left column) -->
+  <rect class="box" x="110" y="268" width="420" height="56" rx="6" />
+  <text class="mono node" x="320" y="304" text-anchor="middle">User</text>
+
+  <line class="flow" x1="320" y1="324" x2="320" y2="360" />
+  <polygon class="accent" points="320,370 312,356 328,356" />
+
+  <rect class="box-accent" x="110" y="372" width="420" height="56" rx="6" />
+  <text class="mono node accent" x="320" y="408" text-anchor="middle">Terminal emulator</text>
+
+  <line class="flow" x1="320" y1="428" x2="320" y2="464" />
+  <polygon class="accent" points="320,474 312,460 328,460" />
+
+  <rect class="box" x="110" y="476" width="420" height="56" rx="6" />
+  <text class="mono node" x="320" y="512" text-anchor="middle">PTY / TTY</text>
+
+  <line class="flow" x1="320" y1="532" x2="320" y2="568" />
+  <polygon class="accent" points="320,578 312,564 328,564" />
+
+  <rect class="box-accent" x="110" y="580" width="420" height="56" rx="6" />
+  <text class="mono node accent" x="320" y="616" text-anchor="middle">Shell</text>
+
+  <line class="flow" x1="320" y1="636" x2="320" y2="672" />
+  <polygon class="accent" points="320,682 312,668 328,668" />
+
+  <rect class="box" x="110" y="684" width="420" height="56" rx="6" />
+  <text class="mono node" x="320" y="720" text-anchor="middle">Command execution</text>
+
+  <!-- Separate System Console Callout (right column) -->
+  <rect class="box-dashed" x="580" y="424" width="290" height="168" rx="8" />
+  <text class="mono node accent" x="725" y="468" text-anchor="middle">System console</text>
+  <text class="mono small muted" x="725" y="506" text-anchor="middle">System-level terminal</text>
+  <text class="mono small muted" x="725" y="534" text-anchor="middle">or access facility</text>
+  <text class="mono small muted" x="725" y="566" text-anchor="middle">(/dev/console)</text>
+
+  <!-- Three Concepts Summary -->
+  <line class="rule" x1="72" y1="796" x2="888" y2="796" />
+  <text class="mono caption" x="72" y="842"><tspan class="accent">Terminal</tspan> → provides the interactive I/O interface</text>
+  <text class="mono caption" x="72" y="882"><tspan class="accent">Shell</tspan>    → interprets commands and launches processes</text>
+  <text class="mono caption" x="72" y="922"><tspan class="accent">Console</tspan>  → provides system-level access to the host</text>
+
+  <!-- Footer -->
+  <line class="rule" x1="72" y1="964" x2="888" y2="964" />
+  <text class="mono footer muted" x="72" y="1010">(͡ ° ͜ʖ ͡ °) sh-3.2$</text>
+  <text class="mono footer accent" x="888" y="1010" text-anchor="end">EOF / 001</text>
+</svg>

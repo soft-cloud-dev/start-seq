@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://start-seq.local/schemas/manifest.schema.json",
+  "title": "START SEQ Immutable Publication Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "edition", "schedule", "distribution", "build"],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "edition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "revision", "source_commit", "content_digest"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^START-SEQ-[0-9]{3,}$" },
+        "revision": { "type": "integer", "minimum": 1 },
+        "source_commit": { "type": "string", "minLength": 7 },
+        "content_digest": { "type": "string", "pattern": "^sha256:([0-9a-f]{64}|pending)$" }
+      }
+    },
+    "schedule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["timezone", "publish_at"],
+      "properties": {
+        "timezone": { "type": "string", "minLength": 1 },
+        "publish_at": { "type": "string", "minLength": 20 }
+      }
+    },
+    "distribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "linkedin", "facebook", "instagram"],
+      "properties": {
+        "x": { "$ref": "#/$defs/platformTarget" },
+        "linkedin": { "$ref": "#/$defs/platformTarget" },
+        "facebook": { "$ref": "#/$defs/platformTarget" },
+        "instagram": { "$ref": "#/$defs/instagramTarget" }
+      }
+    },
+    "build": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["renderer", "renderer_version", "font_digest"],
+      "properties": {
+        "renderer": { "type": "string", "const": "resvg" },
+        "renderer_version": { "type": "string", "minLength": 1 },
+        "font_digest": { "type": "string", "pattern": "^sha256:([0-9a-f]{64}|pending)$" }
+      }
+    }
+  },
+  "$defs": {
+    "platformTarget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "payload_digest"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "payload_digest": { "type": "string", "pattern": "^sha256:([0-9a-f]{64}|pending)$" }
+      }
+    },
+    "instagramTarget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "payload_digest", "asset_format"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "payload_digest": { "type": "string", "pattern": "^sha256:([0-9a-f]{64}|pending)$" },
+        "asset_format": { "type": "string", "const": "jpeg" },
+        "slide_digests": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+        }
+      }
+    }
+  }
+}

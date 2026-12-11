@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://start-seq.local/schemas/receipt.schema.json",
+  "title": "START SEQ Platform Dispatch Receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "edition_id",
+    "revision",
+    "platform",
+    "status",
+    "idempotency_key",
+    "payload_digest",
+    "attempts"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "edition_id": {
+      "type": "string",
+      "pattern": "^START-SEQ-[0-9]{3,}$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "platform": {
+      "type": "string",
+      "enum": ["x", "linkedin", "facebook", "instagram"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["pending", "dispatching", "published", "failed", "uncertain", "reconciled", "skipped"]
+    },
+    "idempotency_key": {
+      "type": "string",
+      "minLength": 8
+    },
+    "payload_digest": {
+      "type": "string",
+      "pattern": "^sha256:([0-9a-f]{64}|pending)$"
+    },
+    "platform_post_id": {
+      "type": ["string", "null"]
+    },
+    "platform_url": {
+      "type": ["string", "null"]
+    },
+    "dispatched_at": {
+      "type": ["string", "null"]
+    },
+    "reconciled_at": {
+      "type": ["string", "null"]
+    },
+    "last_error": {
+      "type": ["string", "null"]
+    },
+    "attempts": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://start-seq.local/schemas/edition.schema.json",
+  "title": "START SEQ Edition Metadata",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "series",
+    "language",
+    "status",
+    "topics",
+    "publication",
+    "platforms",
+    "evidence",
+    "revision"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^START-SEQ-[0-9]{3,}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3
+    },
+    "series": {
+      "type": "string",
+      "enum": ["UNIX", "NETWORK", "SYSTEM", "ARCHITECTURE", "SECURITY", "LANGUAGE"]
+    },
+    "language": {
+      "type": "string",
+      "pattern": "^[a-z]{2}(-[A-Z]{2})?$"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "review",
+        "approved",
+        "scheduled",
+        "publishing",
+        "published",
+        "partially_published",
+        "failed",
+        "uncertain",
+        "reconciliation",
+        "archived"
+      ]
+    },
+    "topics": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+      }
+    },
+    "publication": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["date", "timezone"],
+      "properties": {
+        "date": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "time": {
+          "type": "string",
+          "pattern": "^[0-9]{2}:[0-9]{2}:[0-9]{2}$"
+        },
+        "timezone": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "platforms": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["linkedin", "x", "facebook", "instagram"],
+      "properties": {
+        "linkedin": { "type": "boolean" },
+        "x": { "type": "boolean" },
+        "facebook": { "type": "boolean" },
+        "instagram": { "type": "boolean" }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 2
+      }
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "visual": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["identity_system_version", "mark_family", "variant", "surface", "foreground", "accent"],
+      "properties": {
+        "identity_system_version": { "type": "string" },
+        "mark_family": {
+          "type": "string",
+          "enum": ["triskelion", "path", "pinwheel", "junction", "cross", "asterisk"]
+        },
+        "variant": {
+          "type": "string",
+          "enum": ["hc-dark", "dark", "hc-light", "light"]
+        },
+        "surface": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "foreground": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "secondary": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "accent": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+      }
+    }
+  }
+}

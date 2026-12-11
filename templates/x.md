@@ -1,0 +1,9 @@
+⊂(◉‿◉)つ START SEQ / {{EPISODE_NUMBER}}
+
+{{THESIS_LINE}}
+
+{{ASCII_FLOW}}
+
+{{SHORT_INSIGHT}}
+
+{{HASHTAG}}

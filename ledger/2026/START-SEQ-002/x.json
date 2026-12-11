@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "edition_id": "START-SEQ-002",
+  "revision": 1,
+  "platform": "x",
+  "status": "pending",
+  "idempotency_key": "START-SEQ-002:r1:x",
+  "payload_digest": "sha256:pending",
+  "platform_post_id": null,
+  "platform_url": null,
+  "dispatched_at": null,
+  "reconciled_at": null,
+  "last_error": null,
+  "attempts": 0
+}

@@ -1,0 +1,142 @@
+brand:
+  parent: Software Cloud
+  series: START SEQ
+  tagline: "One concept. Every day."
+  signature_open: "⊂(◉‿◉)つ"
+  signature_prompt: "(͡ ° ͜ʖ ͡ °) sh-3.2$"
+
+pillars:
+  - id: UNIX
+    name: UNIX
+    mark_family: triskelion
+    accent_hc_dark: "#A3F5C8"
+    base_hc_dark: "#1F7055"
+    description: Shells, terminals, file descriptors, streams, and POSIX userland foundations.
+    default_topics:
+      - unix
+      - shell
+      - posix
+      - terminal
+      - operating-systems
+
+  - id: NETWORK
+    name: Networking
+    mark_family: path
+    accent_hc_dark: "#E2D9FF"
+    base_hc_dark: "#793ECB"
+    description: Sockets, ports, DNS, transport protocols, routing, and network boundaries.
+    default_topics:
+      - networking
+      - sockets
+      - dns
+      - protocols
+
+  - id: SYSTEM
+    name: Operating Systems
+    mark_family: pinwheel
+    mark_status: hold-corporate-review
+    accent_hc_dark: "#FFE0A3"
+    base_hc_dark: "#3E5FA1"
+    description: Processes, threads, scheduling, virtual memory, jails, containers, and virtualization.
+    default_topics:
+      - operating-systems
+      - processes
+      - isolation
+      - virtualization
+
+  - id: ARCHITECTURE
+    name: Architecture & Engineering Foundations
+    mark_family: junction
+    accent_hc_dark: "#FFD5D6"
+    base_hc_dark: "#A93C3E"
+    description: Interfaces, implementations, state, events, and system boundaries.
+    default_topics:
+      - architecture
+      - systems-engineering
+      - state
+      - interfaces
+
+  - id: SECURITY
+    name: Security
+    mark_family: cross
+    accent_hc_dark: "#B6E8FF"
+    base_hc_dark: "#206B82"
+    description: Authentication, authorization, trust boundaries, capabilities, and isolation.
+    default_topics:
+      - security
+      - authentication
+      - authorization
+      - access-control
+
+  - id: LANGUAGE
+    name: Programming Languages
+    mark_family: asterisk
+    accent_hc_dark: "#9EE8FF"
+    base_hc_dark: "#2E55D3"
+    description: Interpreters, compilers, runtimes, execution models, and semantics.
+    default_topics:
+      - programming-languages
+      - compilers
+      - interpreters
+      - runtimes
+
+statuses:
+  - draft
+  - review
+  - approved
+  - scheduled
+  - publishing
+  - published
+  - partially_published
+  - failed
+  - uncertain
+  - reconciliation
+  - archived
+
+platform_delivery_statuses:
+  - pending
+  - dispatching
+  - published
+  - failed
+  - uncertain
+  - reconciled
+  - skipped
+
+platforms:
+  github:
+    audience: "Engineers, researchers"
+    format: "Markdown + reproducible examples"
+    emphasis: "Technical correctness"
+  linkedin:
+    audience: "Engineers, architects, technical leaders"
+    format: "Diagram + 150-250 words"
+    emphasis: "Why it matters"
+  x:
+    audience: "Developers, Unix enthusiasts"
+    format: "ASCII diagram + short statement"
+    emphasis: "Technical insight"
+  facebook:
+    audience: "Technology enthusiasts, learners"
+    format: "Diagram + accessible explanation"
+    emphasis: "Understanding"
+  instagram:
+    audience: "Visual learners, design-conscious developers"
+    format: "1080 x 1350 carousel (5 slides)"
+    emphasis: "Visual recognition"
+
+visual_tokens:
+  identity_system_version: "1.0.0-rc.4"
+  typography:
+    mono: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+    sans: "'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+  colors:
+    dark:
+      surface: "#0B0F19"
+      primary: "#E8ECF4"
+      secondary: "#A3ADBF"
+    light:
+      surface: "#FFFFFF"
+      primary: "#0B0F19"
+      secondary: "#4B5565"
+  endorsement_rule: "Use plain-text Software Cloud endorsement until Pinwheel corporate mark approval."
+  apple_symbol_rule: "Reserved strictly for macOS-specific episodes."
