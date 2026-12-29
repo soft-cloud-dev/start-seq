@@ -159,3 +159,47 @@ Initial 30-day cadence experiment:
 - [Editorial Principles](editorial/principles.md)
 - [Taxonomy](editorial/taxonomy.yml)
 - [Editorial Calendar](editorial/calendar.yml)
+
+## Release operations
+
+Use Python 3.11, install `python -m pip install -r requirements.lock` and run
+`npm ci --ignore-scripts` for locked fonts. Run `python -m pipeline.validate`
+and `python -m pytest -q`. **Compile Manifest & Assets** takes an edition ID
+and exports the manifest and five JPEGs for review when Instagram is enabled.
+Use plain slide copy in the five Markdown table rows. Use `<br>` for line breaks.
+
+**Publish** on main previews a named approved or scheduled edition by default.
+The schedule checks 07:30 Warsaw across both UTC offsets with recovery runs.
+Only one edition inside the 18-hour window may be selected. A live manual run
+also requires that window. Episode 001 is manual only. Reschedule expired
+unpublished editions explicitly after verifying the destination accounts.
+Set each edition's platform flags to implement the editorial cadence.
+X, LinkedIn and Facebook receive the platform text. Instagram receives five
+slides plus a caption derived from the title, ID and series.
+
+| Environment | Secrets | Variables |
+| --- | --- | --- |
+| publishing-x | X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET | OAuth 1.0a user context with write access |
+| publishing-linkedin | LINKEDIN_ACCESS_TOKEN | LINKEDIN_AUTHOR_URN, optional LINKEDIN_VERSION (default 202604) |
+| publishing-facebook | META_PAGE_ACCESS_TOKEN | FB_PAGE_ID, optional META_GRAPH_VERSION (default v27.0) |
+| publishing-instagram | META_PAGE_ACCESS_TOKEN | IG_USER_ID, optional META_GRAPH_VERSION (default v27.0) |
+
+Restrict the environments to main. Check the author, Page and professional
+Instagram account assignments and token permissions before the first live run.
+The preview environment requires no credentials. Keep main protected.
+The workflow needs write access to the existing **publication-ledger** branch.
+That branch's ledger is authoritative. The files on main are initial examples.
+Never reset the operational branch or remove past receipts. Its public,
+commit-pinned JPEG URLs must be accessible to Meta.
+
+Each platform pushes a dispatching receipt before the remote create request.
+A rejected push stops publication. A second push stores the result.
+Published, reconciled and skipped receipts suppress repeats. A lost response
+or interrupted write requires investigation. Reconcile checks every two hours.
+For each held receipt, compare the account, payload and publication time with
+the remote timeline. On a confirmed match, record the platform_post_id,
+platform_url, reconciled_at and status reconciled in the operational branch.
+Only after confirmed non-delivery may an operator change status to pending
+and run Publish within the window. Preserve attempts and the idempotency key.
+Never retry solely because a search returned no matches. A sealed manifest
+blocks changes to the payload or assets. Use a new ID for a new publication.

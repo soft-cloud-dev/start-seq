@@ -166,9 +166,10 @@ def compile_edition(
     """Compile Instagram JPEG slides and write a deterministic manifest.yml."""
     font_digest = sha256_bytes("".join(map(sha256_file, fonts())).encode())
     assets_dir = output_ledger_dir / "assets"
-    svgs = render_instagram_slides_svg(edition_dir, template_path, assets_dir / "svg")
+    enabled = load_yaml(edition_dir / "metadata.yml")["platforms"].get("instagram")
+    svgs = render_instagram_slides_svg(edition_dir, template_path, assets_dir / "svg") if enabled else []
     slide_digests: list[str] = []
-    renderer_version = "unpinned-dev"
+    renderer_version = "resvg-py-" + version("resvg-py")
     for svg_path in svgs:
         jpeg_path = assets_dir / f"{svg_path.stem}.jpg"
         renderer_version = rasterize_svg_to_jpeg(svg_path, jpeg_path, simulated=simulated)

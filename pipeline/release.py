@@ -34,7 +34,7 @@ def select(requested, now, preview=False):
         if m["status"] not in ("approved", "scheduled"):
             continue
         pub = m["publication"]
-        due = resolve_publish_datetime(str(pub["date"]), pub["time"], pub["timezone"])
+        due = resolve_publish_datetime(str(pub["date"]), pub.get("time", "07:30:00"), pub["timezone"])
         if not (requested and preview):
             if m["id"] == "START-SEQ-001" or not is_due_for_dispatch(due, now):
                 continue
