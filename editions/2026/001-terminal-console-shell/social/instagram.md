@@ -8,8 +8,8 @@
 
 | Slide | Content |
 | ----- | ------- |
-| 01 | `⊂(◉‿◉)つ — Terminal, console or shell?` |
-| 02 | `Terminal ≠ Console ≠ Shell` |
-| 03 | `User → Terminal emulator → PTY / TTY → Shell → Command execution` |
-| 04 | Three architectural responsibilities (`Terminal` / `Shell` / `System console`) |
-| 05 | `tty` shows the interface; `sh` interprets commands — `EOF / 001` |
+| 01 | Terminal, console<br>or shell? |
+| 02 | Terminal<br>≠ Console<br>≠ Shell |
+| 03 | User<br>↓<br>Terminal emulator<br>↓<br>PTY / TTY<br>↓<br>Shell<br>↓<br>Command execution |
+| 04 | Terminal<br>Handles input and output.<br>Shell<br>Interprets commands.<br>System console<br>Provides system-level access. |
+| 05 | Inspect your session<br>tty shows the terminal.<br>sh interprets commands.<br>EOF / 001 |

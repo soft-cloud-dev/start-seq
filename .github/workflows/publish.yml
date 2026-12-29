@@ -1,101 +1,89 @@
 name: Publish
-
 on:
   schedule:
-    # UTC triggers covering 07:30 Europe/Warsaw across CET (UTC+1) and CEST (UTC+2);
-    # pipeline.schedule enforces exact Europe/Warsaw window + missed-publication recovery.
-    - cron: "30 5,6 * * *"
+    - cron: '30 5,6 * * *'
+    - cron: '15 8,12,16,20 * * *'
   workflow_dispatch:
     inputs:
       edition_id:
-        description: "Edition ID (e.g., START-SEQ-001)"
-        required: false
+        description: Approved edition ID (blank selects the due edition)
         type: string
       dry_run:
-        description: "Validate and audit credentials without external dispatch"
-        default: true
+        description: Preview without credentials, writes or remote posts
         type: boolean
+        default: true
 
 concurrency:
-  group: start-seq-publish-${{ inputs.edition_id || 'scheduled' }}
+  group: start-seq-publish
   cancel-in-progress: false
 
 permissions:
   contents: read
 
+env:
+  LIVE: ${{ github.event_name == 'schedule' || inputs.dry_run == false }}
+
 jobs:
-  preflight:
+  plan:
+    if: github.ref == 'refs/heads/main' && github.repository == 'soft-cloud-dev/start-seq'
     runs-on: ubuntu-latest
+    outputs:
+      targets: ${{ steps.plan.outputs.targets }}
+      edition: ${{ steps.plan.outputs.edition }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: '3.11'
       - run: python -m pip install -r requirements.lock
       - run: python -m pipeline.validate
+      - id: plan
+        env:
+          EDITION_ID: ${{ inputs.edition_id }}
+        run: python -m pipeline.release plan
 
-  publish-x:
-    needs: preflight
+  dispatch:
+    needs: plan
+    if: needs.plan.outputs.targets != '[]'
     runs-on: ubuntu-latest
-    environment: publishing-x
-    env:
-      X_API_KEY: ${{ secrets.X_API_KEY }}
-      X_API_SECRET: ${{ secrets.X_API_SECRET }}
-      X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
-      X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        platform: ${{ fromJSON(needs.plan.outputs.targets) }}
+    environment: ${{ inputs.dry_run && 'preview' || format('publishing-{0}', matrix.platform) }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: '3.11'
       - run: python -m pip install -r requirements.lock
-      - name: Audit X environment
-        run: python -c "from pipeline.credentials import audit_platform_env; print(audit_platform_env('x'))"
-
-  publish-linkedin:
-    needs: preflight
-    runs-on: ubuntu-latest
-    environment: publishing-linkedin
-    env:
-      LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
-      LINKEDIN_AUTHOR_URN: ${{ vars.LINKEDIN_AUTHOR_URN }}
-    steps:
+      - run: npm ci --ignore-scripts
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
-      - run: python -m pip install -r requirements.lock
-      - name: Audit LinkedIn environment
-        run: python -c "from pipeline.credentials import audit_platform_env; print(audit_platform_env('linkedin'))"
-
-  publish-facebook:
-    needs: preflight
-    runs-on: ubuntu-latest
-    environment: publishing-facebook
-    env:
-      META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
-      FB_PAGE_ID: ${{ vars.FB_PAGE_ID }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-      - run: python -m pip install -r requirements.lock
-      - name: Audit Facebook environment
-        run: python -c "from pipeline.credentials import audit_platform_env; print(audit_platform_env('facebook'))"
-
-  publish-instagram:
-    needs: preflight
-    runs-on: ubuntu-latest
-    environment: publishing-instagram
-    env:
-      META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
-      IG_USER_ID: ${{ vars.IG_USER_ID }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-      - run: python -m pip install -r requirements.lock
-      - name: Audit Instagram environment
-        run: python -c "from pipeline.credentials import audit_platform_env; print(audit_platform_env('instagram'))"
+          ref: publication-ledger
+          path: state
+          persist-credentials: ${{ env.LIVE == 'true' }}
+      - name: Validate or deliver one platform
+        env:
+          EDITION_ID: ${{ needs.plan.outputs.edition }}
+          PLATFORM: ${{ matrix.platform }}
+          X_API_KEY: ${{ matrix.platform == 'x' && !inputs.dry_run && secrets.X_API_KEY || '' }}
+          X_API_SECRET: ${{ matrix.platform == 'x' && !inputs.dry_run && secrets.X_API_SECRET || '' }}
+          X_ACCESS_TOKEN: ${{ matrix.platform == 'x' && !inputs.dry_run && secrets.X_ACCESS_TOKEN || '' }}
+          X_ACCESS_SECRET: ${{ matrix.platform == 'x' && !inputs.dry_run && secrets.X_ACCESS_SECRET || '' }}
+          LINKEDIN_ACCESS_TOKEN: ${{ matrix.platform == 'linkedin' && !inputs.dry_run && secrets.LINKEDIN_ACCESS_TOKEN || '' }}
+          LINKEDIN_AUTHOR_URN: ${{ vars.LINKEDIN_AUTHOR_URN }}
+          LINKEDIN_VERSION: ${{ vars.LINKEDIN_VERSION }}
+          META_PAGE_ACCESS_TOKEN: ${{ (matrix.platform == 'instagram' || matrix.platform == 'facebook') && !inputs.dry_run && secrets.META_PAGE_ACCESS_TOKEN || '' }}
+          META_GRAPH_VERSION: ${{ vars.META_GRAPH_VERSION }}
+          FB_PAGE_ID: ${{ vars.FB_PAGE_ID }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
+        run: python -m pipeline.release "$PLATFORM"

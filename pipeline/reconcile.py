@@ -14,7 +14,7 @@ def find_uncertain_receipts(ledger_root: Path) -> list[Path]:
     uncertain: list[Path] = []
     for receipt_path in sorted(ledger_root.glob("*/*/*.json")):
         receipt = load_receipt(receipt_path)
-        if receipt.get("status") == "uncertain":
+        if receipt.get("status") in ("dispatching", "uncertain"):
             uncertain.append(receipt_path)
     return uncertain
 

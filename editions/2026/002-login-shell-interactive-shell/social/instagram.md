@@ -8,8 +8,8 @@
 
 | Slide | Content |
 | ----- | ------- |
-| 01 | `⊂(◉‿◉)つ — Login shell or interactive shell?` |
-| 02 | `Login Shell ≠ Interactive Shell` |
-| 03 | Orthogonal startup diagram (`Login → /etc/profile, ~/.profile` vs `Interactive (in sh) → $ENV`; login+interactive varies by shell) |
-| 04 | 4-mode probe: `HOME=$TMPH sh -l -c` prints `PROFILE_LOADED` without `i`; `sh -i -c` prints `ENV_LOADED` with `i` |
-| 05 | Two independent flags, four invocation modes — `EOF / 002` |
+| 01 | Login shell or<br>interactive shell? |
+| 02 | Login shell<br>≠ Interactive shell |
+| 03 | Startup files in sh<br>Login → /etc/profile<br>and ~/.profile<br>Interactive → $ENV<br>Both modes can apply. |
+| 04 | Probe with test files<br>HOME=$TMPH sh -l -c ...<br>PROFILE_LOADED without i<br>sh -i -c ...<br>ENV_LOADED with i |
+| 05 | Two independent flags.<br>Four invocation modes.<br>EOF / 002 |

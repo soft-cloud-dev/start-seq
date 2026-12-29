@@ -5,9 +5,11 @@ from __future__ import annotations
 import hashlib
 import html
 import re
-import shutil
-import subprocess
-import tempfile
+import io
+import textwrap
+from importlib.metadata import version
+
+import resvg_py
 from pathlib import Path
 from typing import Any
 
@@ -28,12 +30,12 @@ def sha256_file(path: Path) -> str:
     return sha256_bytes(path.read_bytes())
 
 
-def ensure_resvg_available() -> str:
-    """Verify the pinned resvg renderer binary is installed before compilation."""
-    resvg_path = shutil.which("resvg")
-    if not resvg_path:
-        raise RuntimeError("Deterministic renderer 'resvg' is not installed on PATH.")
-    return resvg_path
+def fonts() -> list[Path]:
+    root = Path(__file__).resolve().parents[1] / "node_modules/@expo-google-fonts"
+    files = sorted(root.glob("*/400Regular/*.ttf"))
+    if len(files) != 5:
+        raise RuntimeError("Run npm ci --ignore-scripts to install locked fonts")
+    return files
 
 
 def _parse_instagram_slides(instagram_md: Path) -> list[tuple[str, str]]:
@@ -43,8 +45,8 @@ def _parse_instagram_slides(instagram_md: Path) -> list[tuple[str, str]]:
         match = re.match(r"^\|\s*(\d{2})\s*\|\s*(.+?)\s*\|$", line)
         if match:
             slides.append((match.group(1), match.group(2).strip("` ")))
-    if not slides:
-        raise ValueError(f"No slide rows found in {instagram_md}")
+    if [n for n, _ in slides] != ["01", "02", "03", "04", "05"]:
+        raise ValueError(f"Expected slides 01 through 05 in {instagram_md}")
     return slides
 
 
@@ -64,19 +66,26 @@ def render_instagram_slides_svg(
     output_dir.mkdir(parents=True, exist_ok=True)
     rendered_svgs: list[Path] = []
     for slide_num, summary in slides:
+        summary = summary.replace("`", "").removeprefix("⊂(◉‿◉)つ — ")
+        lines = [line for part in summary.split("<br>") for line in textwrap.wrap(part.strip(), 29)]
+        if not 1 <= len(lines) <= 10:
+            raise ValueError(f"Check copy length on slide {slide_num}")
+        size = min(72, 1400 // max(map(len, lines)))
+        step = min(120, size + 32, 690 // max(1, len(lines) - 1))
+        start = 706 - (len(lines) - 1) * step // 2
+        body = "".join(
+            f'<text class="mono{" accent" if n == 0 else ""}" x="96" '
+            f'y="{start+n*step}" font-size="{size}">{html.escape(line)}</text>'
+            for n, line in enumerate(lines)
+        )
         replacements = {
             "{{EPISODE_NUMBER}}": episode_num,
             "{{SLIDE_NUMBER}}": slide_num,
             "{{ACCENT_COLOR}}": accent,
             "{{SERIES}}": series,
-            "{{DOMAIN}}": metadata["topics"][0].upper(),
-            "{{SLIDE_HEADING}}": summary[:42],
-            "{{SLIDE_LINE_1}}": metadata["title"],
-            "{{SLIDE_LINE_2}}": f"START SEQ / {episode_num}",
-            "{{SLIDE_LINE_3}}": "",
-            "{{SLIDE_DIAGRAM_OR_CODE}}": summary,
+            "{{DOMAIN}}": "Software Cloud",
         }
-        svg_text = template
+        svg_text = template.replace("{{BODY}}", body)
         for token, value in replacements.items():
             svg_text = svg_text.replace(token, html.escape(value, quote=False))
         svg_path = output_dir / f"slide-{slide_num}.svg"
@@ -87,27 +96,15 @@ def render_instagram_slides_svg(
 
 
 def rasterize_svg_to_jpeg(svg_path: Path, jpeg_path: Path, simulated: bool = False) -> str:
-    """Render an SVG to a 1080x1350 JPEG using resvg (prod) or rsvg-convert (simulated)."""
+    """Exercise the same pinned rasterizer in rehearsal and live builds."""
     jpeg_path.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory() as tmpdir:
-        tmp_png = Path(tmpdir) / f"{svg_path.stem}.png"
-        if not simulated:
-            resvg_bin = ensure_resvg_available()
-            subprocess.run([resvg_bin, str(svg_path), str(tmp_png)], check=True)
-            renderer_version = "resvg"
-        else:
-            rsvg_bin = shutil.which("rsvg-convert")
-            if not rsvg_bin:
-                raise RuntimeError("Simulated mode requires 'rsvg-convert' on PATH.")
-            subprocess.run(
-                [rsvg_bin, "-w", "1080", "-h", "1350", str(svg_path), "-o", str(tmp_png)],
-                check=True,
-            )
-            renderer_version = "simulated-rsvg-convert"
-
-        with Image.open(tmp_png) as img:
-            img.convert("RGB").save(jpeg_path, format="JPEG", quality=92)
-    return renderer_version
+    data = resvg_py.svg_to_bytes(svg_string=svg_path.read_text(), skip_system_fonts=True,
+                                 font_files=[str(f) for f in fonts()])
+    with Image.open(io.BytesIO(data)) as img:
+        if img.size != (1080, 1350):
+            raise ValueError("Invalid carousel dimensions")
+        img.convert("RGB").save(jpeg_path, format="JPEG", quality=92)
+    return "resvg-py-" + version("resvg-py")
 
 
 def build_manifest_payload(
@@ -167,6 +164,7 @@ def compile_edition(
     simulated: bool = False,
 ) -> dict[str, Any]:
     """Compile Instagram JPEG slides and write a deterministic manifest.yml."""
+    font_digest = sha256_bytes("".join(map(sha256_file, fonts())).encode())
     assets_dir = output_ledger_dir / "assets"
     svgs = render_instagram_slides_svg(edition_dir, template_path, assets_dir / "svg")
     slide_digests: list[str] = []
