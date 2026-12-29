@@ -55,7 +55,7 @@
   <polygon class="accent" points="320,578 312,564 328,564" />
 
   <rect class="box-accent" x="110" y="580" width="420" height="56" rx="6" />
-  <text class="mono node accent" x="320" y="616" text-anchor="middle">Shell</text>
+  <text class="mono node accent" x="320" y="616" text-anchor="middle">Shell (sh, dash or tcsh)</text>
 
   <line class="flow" x1="320" y1="636" x2="320" y2="672" />
   <polygon class="accent" points="320,682 312,668 328,668" />

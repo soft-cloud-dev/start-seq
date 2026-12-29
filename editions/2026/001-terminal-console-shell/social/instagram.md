@@ -9,7 +9,7 @@
 | Slide | Content |
 | ----- | ------- |
 | 01 | Terminal, console<br>or shell? |
-| 02 | Terminal<br>≠ Console<br>≠ Shell |
-| 03 | User<br>↓<br>Terminal emulator<br>↓<br>PTY / TTY<br>↓<br>Shell<br>↓<br>Command execution |
-| 04 | Terminal<br>Handles input and output.<br>Shell<br>Interprets commands.<br>System console<br>Provides system-level access. |
-| 05 | Inspect your session<br>tty shows the terminal.<br>sh interprets commands.<br>EOF / 001 |
+| 02 | Terminal<br>Handles input and output.<br>Shell<br>Interprets commands.<br>System console<br>Provides system-level access. |
+| 03 | Terminal emulator<br>↓<br>PTY / TTY<br>↓<br>Shell (sh, dash or tcsh)<br>↓<br>Command execution |
+| 04 | Same terminal<br>Different syntax<br>sh or dash<br>name=UNIX<br>tcsh<br>set name = UNIX |
+| 05 | Try it yourself<br>Run tty.<br>Start another shell.<br>Run tty again.<br>Same device?<br>On Debian, sh often<br>starts dash. |
