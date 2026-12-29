@@ -40,3 +40,10 @@ subshell argv0=sh pid=4371 flags=hBc
 - **System console boundary:** The system console is a system-level terminal or hardware/kernel access facility (such as `/dev/console` or a serial/firmware console). On Linux and BSDs, a virtual console (e.g., `/dev/tty1`) or single-user mode can run a shell directly on the console, so it is not strictly disjoint from user terminals — rather, it is not a mandatory stage in every user terminal emulator → PTY → shell session.
 - **Decorative signature:** `(͡ ° ͜ʖ ͡ °) sh-3.2$` in `index.md` and `diagram.svg` is a recurring START SEQ editorial signature, not observed output from the commands above.
 - **Scope separation:** Shell startup files (`/etc/profile`, `~/.profile`, `$ENV`) and login vs interactive invocation modes are intentionally separated into `START SEQ / 002` so Episode `001` answers one architectural question.
+
+
+## 5. Shell comparison
+
+The [POSIX sh utility](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/sh.html) specifies the shell command. See the [Debian dash manual](https://manpages.debian.org/trixie/dash/dash.1.en.html) for the implementation and [tcsh(1)](https://manpages.debian.org/trixie/tcsh/tcsh.1.en.html) for C shell syntax, the `set` builtin and `-f` startup behavior.
+
+In a separate Debian 13 session, `readlink -f /bin/sh` returned `/usr/bin/dash`. Both `sh -c tty` and `dash -c tty` reported `/dev/console`. The two command names invoked the same implementation. The device path is specific to that session. The tcsh example was checked against its manual only because tcsh was unavailable in this environment.

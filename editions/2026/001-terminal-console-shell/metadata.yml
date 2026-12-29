@@ -23,6 +23,8 @@ platforms:
 evidence:
   - POSIX Shell Command Language
   - sh(1)
+  - dash(1)
+  - tcsh(1)
 
 revision: 1
 

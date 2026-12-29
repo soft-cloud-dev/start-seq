@@ -1,17 +1,12 @@
 ⊂(◉‿◉)つ START SEQ / 001
 
-Terminal ≠ Console ≠ Shell
+Same terminal, different syntax.
 
-User
-↓
-Terminal emulator
-↓
-PTY / TTY
-↓
-Shell
-↓
-Command execution
+Terminal → PTY → Shell
 
-The console is a system-level access facility — not a stage in every terminal session.
+sh or dash: name=UNIX
+tcsh: set name = UNIX
+
+On Debian, /bin/sh often points to dash. The system console can host a shell too.
 
 #UNIX

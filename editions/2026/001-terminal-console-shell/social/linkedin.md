@@ -2,14 +2,14 @@
 
 START SEQ / 001
 
-These three terms are often used interchangeably, although they represent distinct architectural boundaries in Unix systems.
+You open a terminal, type name=UNIX and press Enter. It works in dash. A colleague using tcsh needs to type set name = UNIX instead. What changed?
 
-A terminal (or terminal emulator paired with a PTY/TTY device) handles interactive input and output.
-A shell is the user-space command interpreter that reads from that terminal and launches processes.
-A console is a system-level terminal or access facility for host administration and kernel messages — not a mandatory stage in every session (though on Linux and BSDs, a virtual console or single-user mode can run a shell directly on it).
+The shell interprets the assignment. The terminal handles input and output. You can switch shells in the same terminal window and keep the same device.
 
-Understanding where the terminal ends and the shell begins explains why line editing, signal delivery (Ctrl-C), pseudo-terminal allocation over SSH, and process execution behave differently across local sessions, remote shells, and non-interactive automation.
+There’s another detail worth checking before you debug a script. The command sh can start different programs on different systems. On the Debian system we tested, /bin/sh resolves to dash. On the macOS system documented in this episode, it selects Bash. Both accept the first assignment. The C shell family, including tcsh, uses the second form.
 
-Small distinctions. Significant engineering consequences.
+Try running tty before and after starting another shell in the same window. Then run ps -p $$ -o pid,comm,tty to see which process is interpreting your commands.
 
-#UNIX #SoftwareArchitecture #SystemsEngineering
+Where does the console fit? It provides system-level access and can host a shell itself. An ordinary terminal window can run a shell without going through the system console.
+
+#UNIX #Shell #SystemsEngineering

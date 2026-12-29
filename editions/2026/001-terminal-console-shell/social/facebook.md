@@ -2,12 +2,13 @@
 
 START SEQ / 001
 
-When you type a command on a Unix system, three different layers are often called by the same name.
+Can you change shells without opening a new terminal window? Yes. Try running tty, start another installed shell, then run tty again. Look for the same device name.
 
-A terminal is where you type and read output.
-A shell is the program that interprets what you typed and runs commands.
-A console is a system-level terminal or access facility for the machine itself — not a mandatory stage in every session.
+The terminal handles what you type and see. The shell decides what your words mean.
 
-They work together, but each has a distinct job.
+In sh or dash, you can write name=UNIX.
+In tcsh, you write set name = UNIX.
 
-One technical concept every day.
+On some systems, sh actually starts dash. The two names can lead to the same program.
+
+The system console gives you direct access to the machine. It can run a shell too.
