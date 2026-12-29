@@ -1,9 +1,8 @@
-"""Instagram carousel adapter scaffold (enforces JPEG asset format)."""
-
 from __future__ import annotations
 
 from typing import Any
 
+from pipeline.adapters.http import send
 from pipeline.adapters.base import PlatformAdapter, PublishResult
 
 
@@ -23,7 +22,7 @@ class InstagramAdapter(PlatformAdapter):
         return errors
 
     def publish(self, idempotency_key: str, payload_text: str, assets: list[str] | None = None) -> PublishResult:
-        raise NotImplementedError("Instagram Graph API container publishing verification pending.")
+        return send(self.platform, payload_text, assets)
 
     def reconcile(self, idempotency_key: str, context: dict[str, Any]) -> PublishResult:
-        raise NotImplementedError("Instagram Graph API container reconciliation pending.")
+        return PublishResult("uncertain", error="Operator verification required")

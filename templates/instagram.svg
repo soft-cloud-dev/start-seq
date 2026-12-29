@@ -30,16 +30,8 @@
   <line class="rule" x1="96" y1="168" x2="984" y2="168" />
   <text class="mono meta muted" x="96" y="214">{{SERIES}} · {{DOMAIN}} · SLIDE {{SLIDE_NUMBER}}/05</text>
 
-  <!-- Main Content Slot -->
-  <text class="mono title" x="96" y="340">{{SLIDE_HEADING}}</text>
-  <line class="accent-rule" x1="96" y1="376" x2="256" y2="376" />
-
-  <text class="mono body" x="96" y="470">{{SLIDE_LINE_1}}</text>
-  <text class="mono body" x="96" y="530">{{SLIDE_LINE_2}}</text>
-  <text class="mono body" x="96" y="590">{{SLIDE_LINE_3}}</text>
-
-  <!-- Diagram / Code Slot -->
-  <text class="mono diagram accent" x="96" y="720">{{SLIDE_DIAGRAM_OR_CODE}}</text>
+  <line class="accent-rule" x1="96" y1="290" x2="256" y2="290" />
+  {{BODY}}
 
   <!-- Bottom Footer -->
   <line class="rule" x1="96" y1="1170" x2="984" y2="1170" />

@@ -3,8 +3,8 @@ name: Compile Manifest & Assets
 on:
   workflow_dispatch:
     inputs:
-      edition_path:
-        description: "Edition directory (e.g., editions/2026/001-terminal-console-shell)"
+      edition_id:
+        description: "Approved edition ID (e.g. START-SEQ-001)"
         required: true
         type: string
 
@@ -18,7 +18,13 @@ jobs:
           python-version: "3.11"
       - name: Install pinned dependencies
         run: python -m pip install -r requirements.lock
-      - name: Verify deterministic compiler prerequisites (resvg + JetBrains Mono)
-        run: |
-          echo "Compilation requires pinned resvg and JetBrains Mono font assets before manifest sealing."
-          python -m pipeline.validate
+      - run: npm ci --ignore-scripts
+      - run: python -m pipeline.validate
+      - run: python -m pipeline.release compile
+        env:
+          EDITION_ID: ${{ inputs.edition_id }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: publication-preview
+          path: dist/
+          if-no-files-found: error

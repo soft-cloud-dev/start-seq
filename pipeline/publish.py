@@ -8,7 +8,7 @@ import os
 import tempfile
 from contextlib import contextmanager
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any, Iterator, Callable
 
 from pipeline.adapters.base import PlatformAdapter
 
@@ -83,6 +83,7 @@ def dispatch_platform(
     payload_text: str,
     now_iso: str,
     assets: list[str] | None = None,
+    checkpoint: Callable[[], None] | None = None,
 ) -> dict[str, Any]:
     """Execute one idempotent platform dispatch and update its receipt."""
     receipt = load_receipt(receipt_path)
@@ -100,6 +101,8 @@ def dispatch_platform(
     receipt["attempts"] = int(receipt.get("attempts", 0)) + 1
     save_receipt(receipt_path, receipt)
 
+    if checkpoint:
+        checkpoint()
     result = adapter.publish(receipt["idempotency_key"], payload_text, assets)
     receipt["status"] = result.status
     receipt["platform_post_id"] = result.platform_post_id
